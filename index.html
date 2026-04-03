@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nusrat Jahan Toma ❤️</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        color: white;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .container {
+        margin-top: 80px;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 40px;
+        margin-bottom: 20px;
+    }
+
+    #typing {
+        font-size: 22px;
+        min-height: 120px;
+        white-space: pre-line;
+    }
+
+    button {
+        margin-top: 30px;
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    .yes { background: #ff4d6d; }
+    .no { background: #333; position: absolute; }
+
+    #final {
+        display: none;
+        font-size: 28px;
+        margin-top: 30px;
+    }
+
+    .heart {
+        position: fixed;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh); opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Nusrat Jahan Toma ❤️</h1>
+    <div id="typing"></div>
+
+    <button class="yes" onclick="acceptLove()">Yes 💖</button>
+    <button class="no" id="noBtn" onmouseover="moveNo()">No 😜</button>
+
+    <div id="final">💍 Will You Stay With Me Forever? ❤️</div>
+</div>
+
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const text = `তুমি জানো… আমার জীবনে অনেক কিছু এসেছে-গেছে,
+কিন্তু তোমার মতো কাউকে আমি কখনো পাইনি।
+
+তোমার হাসি আমার দিনটা ভালো করে দেয়,
+আর তোমাকে না দেখলে সবকিছুই ফাঁকা লাগে।
+
+আমি জানি না ভবিষ্যৎ কি লিখে রেখেছে,
+কিন্তু আমি চাই আমার প্রতিটা কাল, প্রতিটা সকাল
+তোমাকে নিয়েই হোক… 💖
+
+Toma, তুমি শুধু আমার ভালোবাসা না,
+তুমি আমার শান্তি, আমার সুখ, আমার সবকিছু ❤️`;
+
+let i = 0;
+function typeEffect() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 40);
+    }
+}
+
+typeEffect();
+
+function acceptLove() {
+    document.getElementById("final").style.display = "block";
+}
+
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.left = Math.random() * window.innerWidth + "px";
+    btn.style.top = Math.random() * window.innerHeight + "px";
+}
+
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 300);
+</script>
+
+</body>
+</html>
